@@ -1,4 +1,4 @@
-{
+﻿{
   "info": {
     "name": "WatchList MVC - REST API",
     "description": "Kolekcja testow REST API. Uruchom wszystkie zapytania w kolejnosci, z dzialajacym serwerem lokalnym. Tworzy i usuwa wlasny rekord testowy. Jezeli przebieg zostanie przerwany przed usunieciem, rekord moze pozostac w bazie.",
@@ -7,7 +7,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3000",
+      "value": "http://127.0.0.1:3000",
       "type": "string"
     },
     {
@@ -347,3 +347,4 @@
     }
   ]
 }
+

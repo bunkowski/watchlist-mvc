@@ -1,11 +1,13 @@
 ﻿import 'reflect-metadata';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { DataSource } from 'typeorm';
+import { Test } from '@nestjs/testing';
+import type { TestingModule } from '@nestjs/testing';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { Title } from './title.entity.js';
 import { TitlesService } from './titles.service.js';
 
 describe('TitlesService', () => {
-  let db: DataSource;
+  let moduleRef: TestingModule;
   let service: TitlesService;
 
   const sample = {
@@ -17,23 +19,25 @@ describe('TitlesService', () => {
   };
 
   beforeEach(async () => {
-    db = new DataSource({
-      type: 'better-sqlite3',
-      database: ':memory:',
-      entities: [Title],
-      synchronize: true,
-    });
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        TypeOrmModule.forRoot({
+          type: 'better-sqlite3',
+          database: ':memory:',
+          entities: [Title],
+          synchronize: true,
+        }),
+        TypeOrmModule.forFeature([Title]),
+      ],
+      providers: [TitlesService],
+    }).compile();
 
-    await db.initialize();
-    service = new TitlesService(db.getRepository(Title));
+    service = moduleRef.get(TitlesService);
   });
 
   afterEach(async () => {
-    if (db?.isInitialized) {
-      await db.destroy();
-    }
+    await moduleRef?.close();
   });
-
   it('creates a production and reads it from database', async () => {
     const item = await service.create(sample);
     const saved = await service.findOne(item.id);
@@ -105,3 +109,4 @@ describe('TitlesService', () => {
       .toHaveLength(0);
   });
 });
+

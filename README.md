@@ -190,3 +190,34 @@ domyslna okladke graficzna.
 ## Repozytorium
 
 https://github.com/bunkowski/watchlist-mvc
+
+## Adresy widokow HTML
+
+| Metoda | URL | Dzialanie | Odpowiedz |
+| --- | --- | --- | --- |
+| GET | / | Przekierowanie | 302 |
+| GET | /titles | Kolekcja i statystyki | 200 |
+| GET | /titles/:id | Szczegoly produkcji | 200 / 404 |
+| GET | /titles/new | Formularz dodawania | 200 |
+| POST | /titles | Dodawanie | 303 / 400 |
+| GET | /titles/:id/edit | Formularz edycji | 200 / 404 |
+| POST | /titles/:id/edit | Edycja | 303 / 400 / 404 |
+| POST | /titles/:id/delete | Usuwanie | 303 / 404 |
+
+## Przygotowanie PostgreSQL
+
+Ponizsze polecenia nalezy wykonac osobno jako administrator PostgreSQL:
+
+```sql
+CREATE USER watchlist_user WITH PASSWORD 'TWOJE_HASLO';
+CREATE DATABASE watchlist OWNER watchlist_user;
+```
+
+Na Windows skopiuj plik konfiguracyjny:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Ustaw DB_TYPE=postgres oraz wlasne haslo w DB_PASSWORD.
+
