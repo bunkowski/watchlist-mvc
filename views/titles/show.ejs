@@ -55,5 +55,14 @@
 
 </section>
 
+<div class="detail-actions">
+  <a class="action-button" href="/titles/<%= item.id %>/edit">Edytuj produkcję</a>
+  <form method="post" action="/titles/<%= item.id %>/delete"
+        onsubmit="return confirm('Czy na pewno chcesz usunąć tę produkcję?')">
+    <button class="action-button secondary" type="submit">Usuń produkcję</button>
+  </form>
+</div>
+
 <%- include('../partials/footer') %>
+
 

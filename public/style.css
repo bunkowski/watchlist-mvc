@@ -1241,3 +1241,149 @@ footer strong span {
   aspect-ratio: 2 / 3;
 }
 
+
+/* CRUD FORMS */
+
+.form-page {
+  max-width: 620px;
+  margin: 40px auto 70px;
+}
+
+.form-page h1 {
+  font-family: Impact, sans-serif;
+  font-size: 40px;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.production-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px;
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.production-form label {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  color: #ddd;
+}
+
+.production-form input,
+.production-form select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #080808;
+  color: white;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.production-form input:focus,
+.production-form select:focus {
+  border-color: #e50914;
+}
+
+.production-form small {
+  color: #888;
+}
+
+.production-form .field-error {
+  color: #ff5555;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid #e50914;
+  border-radius: 6px;
+  background: #e50914;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.action-button:hover {
+  background: #b20710;
+}
+
+.action-button.secondary {
+  background: transparent;
+  border-color: #444;
+}
+
+.action-button.secondary:hover {
+  background: #222;
+}
+
+.form-actions,
+.detail-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.section-heading .action-button {
+  margin: 10px 0;
+}
+
+
+/* COLLECTION FILTERS */
+
+.collection-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0 35px;
+  padding: 18px;
+  background: #101010;
+  border: 1px solid #252525;
+  border-radius: 8px;
+}
+
+.collection-filters input,
+.collection-filters select {
+  background: #080808;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px 15px;
+  font-family: inherit;
+  font-size: 14px;
+  color-scheme: dark;
+  outline: none;
+}
+
+.collection-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.collection-filters input:focus,
+.collection-filters select:focus {
+  border-color: #e50914;
+}
+

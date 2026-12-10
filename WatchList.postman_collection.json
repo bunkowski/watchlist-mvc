@@ -1,0 +1,349 @@
+{
+  "info": {
+    "name": "WatchList MVC - REST API",
+    "description": "Kolekcja testow REST API. Uruchom wszystkie zapytania w kolejnosci, z dzialajacym serwerem lokalnym. Tworzy i usuwa wlasny rekord testowy. Jezeli przebieg zostanie przerwany przed usunieciem, rekord moze pozostac w bazie.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "titleId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - GET lista produkcji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Odpowiedz jest tablica\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "02 - GET statystyki",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Statystyki sa spojne\", function () { const s = pm.response.json(); pm.expect(s.total).to.be.a(\"number\"); pm.expect(s.movies + s.series).to.eql(s.total); pm.expect(s.watched + s.watching + s.planned).to.eql(s.total); pm.expect(s.progress).to.be.within(0,100); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "03 - POST niepoprawne dane",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/titles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"WatchList - test API\",\n  \"category\": \"movie\",\n  \"genre\": \"Sci-Fi\",\n  \"rating\": 15,\n  \"status\": \"watched\",\n  \"posterUrl\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "04 - POST dodaj produkcje testowa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/titles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"WatchList - test API\",\n  \"category\": \"movie\",\n  \"genre\": \"Sci-Fi\",\n  \"rating\": 8.5,\n  \"status\": \"watched\",\n  \"posterUrl\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Tworzy rekord testowy. ID jest zapisywane do zmiennej kolekcji dla kolejnych zapytan."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"titleId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Utworzono produkcje testowa\", function () { const d = pm.response.json(); pm.expect(d.id).to.be.a(\"number\"); pm.expect(d.title).to.eql(\"WatchList - test API\"); pm.expect(d.rating).to.eql(8.5); pm.collectionVariables.set(\"titleId\", String(d.id)); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "05 - GET szczegoly produkcji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Zgodne ID\", function () { pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get(\"titleId\")); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "06 - PUT niepoprawna ocena",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"WatchList - test API\",\n  \"category\": \"movie\",\n  \"genre\": \"Sci-Fi\",\n  \"rating\": 15,\n  \"status\": \"watched\",\n  \"posterUrl\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "07 - PUT edytuj produkcje",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"WatchList - test API\",\n  \"category\": \"movie\",\n  \"genre\": \"Sci-Fi\",\n  \"rating\": 9.5,\n  \"status\": \"watched\",\n  \"posterUrl\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ocena zaktualizowana\", function () { pm.expect(pm.response.json().rating).to.eql(9.5); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "08 - GET potwierdz edycje",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Zapisana ocena 9.5\", function () { pm.expect(pm.response.json().rating).to.eql(9.5); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "09 - DELETE usun produkcje testowa",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+              "pm.test(\"Pusta odpowiedz\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "10 - GET usunieta produkcja",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/titles/{{titleId}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^\\d+$/.test(pm.collectionVariables.get(\"titleId\") || \"\")) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "if (pm.response.code === 404) { pm.collectionVariables.unset(\"titleId\"); }"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+﻿<%- include('../partials/header', { pageTitle }) %>
+
+<section class="form-page">
+  <h1><%= pageTitle.replace('produkcje', 'produkcję') %></h1>
+
+  <form class="production-form" action="<%= action %>" method="post" novalidate>
+
+    <label>Tytuł</label>
+    <input name="title" value="<%= values.title %>" placeholder="np. Gladiator">
+    <% if (errors.title) { %>
+      <small class="field-error"><%= errors.title %></small>
+    <% } %>
+
+    <label>Typ produkcji</label>
+    <select name="category">
+      <option value="movie" <%= values.category === 'movie' ? 'selected' : '' %>>Film</option>
+      <option value="series" <%= values.category === 'series' ? 'selected' : '' %>>Serial</option>
+    </select>
+    <% if (errors.category) { %>
+      <small class="field-error"><%= errors.category %></small>
+    <% } %>
+
+    <label>Gatunek</label>
+    <input name="genre" value="<%= values.genre %>" placeholder="np. Thriller">
+    <% if (errors.genre) { %>
+      <small class="field-error"><%= errors.genre %></small>
+    <% } %>
+
+    <label>Ocena (opcjonalnie)</label>
+    <input name="rating" inputmode="decimal" value="<%= values.rating %>" placeholder="Od 1 do 10">
+    <% if (errors.rating) { %>
+      <small class="field-error"><%= errors.rating %></small>
+    <% } %>
+
+    <label>Status</label>
+    <select name="status">
+      <option value="planned" <%= values.status === 'planned' ? 'selected' : '' %>>Do obejrzenia</option>
+      <option value="watching" <%= values.status === 'watching' ? 'selected' : '' %>>W trakcie</option>
+      <option value="watched" <%= values.status === 'watched' ? 'selected' : '' %>>Obejrzany</option>
+    </select>
+    <% if (errors.status) { %>
+      <small class="field-error"><%= errors.status %></small>
+    <% } %>
+
+    <label>Adres okładki (opcjonalnie)</label>
+    <input name="posterUrl" value="<%= values.posterUrl %>" placeholder="https://...">
+    <% if (errors.posterUrl) { %>
+      <small class="field-error"><%= errors.posterUrl %></small>
+    <% } %>
+
+    <small>Wklej bezpośredni adres obrazka lub pozostaw puste pole.</small>
+
+    <div class="form-actions">
+      <button class="action-button" type="submit">Zapisz produkcję</button>
+      <a class="action-button secondary" href="/titles">Anuluj</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

@@ -57,13 +57,33 @@
 <section id="collection">
 
   <div class="section-heading">
-    <h1>Moja kolekcja</h1>
+    <h1>Moja kolekcja</h1><a class="action-button" href="/titles/new">+ Dodaj produkcję</a>
     <span class="collection-count">
-      <%= stats.total %> produkcji
+      <%= titles.length %> produkcji
     </span>
   </div>
 
-  <div class="collection">
+  <form class="collection-filters" action="/titles" method="get">
+  <input name="q" value="<%= filters.q %>" placeholder="Szukaj filmu lub serialu..." aria-label="Szukaj produkcji">
+
+  <select name="category" aria-label="Typ produkcji">
+    <option value="">Wszystkie produkcje</option>
+    <option value="movie" <%= filters.category === 'movie' ? 'selected' : '' %>>Filmy</option>
+    <option value="series" <%= filters.category === 'series' ? 'selected' : '' %>>Seriale</option>
+  </select>
+
+  <select name="status" aria-label="Status">
+    <option value="">Wszystkie statusy</option>
+    <option value="watched" <%= filters.status === 'watched' ? 'selected' : '' %>>Obejrzane</option>
+    <option value="watching" <%= filters.status === 'watching' ? 'selected' : '' %>>W trakcie</option>
+    <option value="planned" <%= filters.status === 'planned' ? 'selected' : '' %>>Do obejrzenia</option>
+  </select>
+
+  <button class="action-button" type="submit">Szukaj</button>
+  <a class="action-button secondary" href="/titles">Wyczyść</a>
+</form>
+
+<div class="collection">
 
     <% for (const item of titles) { %>
 
@@ -168,11 +188,13 @@
   </div>
 
   <% if (titles.length === 0) { %>
-    <div class="empty-state">Twoja kolekcja jest jeszcze pusta.</div>
+    <div class="empty-state">Nie znaleziono produkcji.</div>
   <% } %>
 
 </section>
 
 <%- include('../partials/footer') %>
+
+
 
 
