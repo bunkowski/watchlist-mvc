@@ -5,18 +5,19 @@ export class Title {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ length: 120 })
+  @Column({ type: 'varchar', length: 120 })
   title: string;
 
-  @Column({ length: 20 })
+  @Column({ type: 'varchar', length: 20 })
   category: string;
 
-  @Column({ length: 50 })
+  @Column({ type: 'varchar', length: 50 })
   genre: string;
 
   @Column({ type: 'real', nullable: true })
   rating: number | null;
 
-  @Column({ length: 30, default: 'planned' })
+  @Column({ type: 'varchar', length: 30, default: 'planned' })
   status: string;
 }
+
