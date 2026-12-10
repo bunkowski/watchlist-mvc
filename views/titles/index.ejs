@@ -1,0 +1,178 @@
+﻿<%- include('../partials/header', { pageTitle: 'Moja kolekcja' }) %>
+
+<section class="statistics-wrap" id="statistics">
+  <div class="statistics-header">
+    <div>
+      
+      <h2>Szybki podgląd</h2>
+    </div>
+    
+  </div>
+
+  <section class="statistics">
+    <div class="stat">
+      <span class="stat-top">01</span>
+      <strong><%= stats.total %></strong>
+      <span>Produkcje</span>
+      <small>Cala kolekcja</small>
+    </div>
+
+    <div class="stat">
+      <span class="stat-top">02</span>
+      <strong><%= stats.movies %></strong>
+      <span>Filmy</span>
+      <small>Pelne metraze</small>
+    </div>
+
+    <div class="stat">
+      <span class="stat-top">03</span>
+      <strong><%= stats.series %></strong>
+      <span>Seriale</span>
+      <small>Wszystkie serie</small>
+    </div>
+
+    <div class="stat">
+      <span class="stat-top">04</span>
+      <strong><%= stats.watched %></strong>
+      <span>Obejrzane</span>
+      <small>Zakonczone seanse</small>
+    </div>
+
+    <div class="stat">
+      <span class="stat-top">05</span>
+      <strong><%= stats.average ?? '-' %></strong>
+      <span>Srednia ocen</span>
+      <small>Oceny uzytkownika</small>
+    </div>
+
+    <div class="stat accent">
+      <span class="stat-top">06</span>
+      <strong><%= stats.progress %>%</strong>
+      <span>Postep</span>
+      <small>Procent obejrzanych</small>
+    </div>
+  </section>
+</section>
+
+<section id="collection">
+
+  <div class="section-heading">
+    <h1>Moja kolekcja</h1>
+    <span class="collection-count">
+      <%= stats.total %> produkcji
+    </span>
+  </div>
+
+  <div class="collection">
+
+    <% for (const item of titles) { %>
+
+      <a class="movie-card" href="/titles/<%= item.id %>">
+
+        <div class="poster <%= item.category %>">
+  <% if (posterUrls[item.id]) { %>
+    <img class="poster-image"
+         src="<%= posterUrls[item.id] %>"
+         alt="<%= item.title %>"
+         loading="lazy"
+         referrerpolicy="no-referrer"
+         onerror="this.remove()">
+  <% } %>
+
+          <span class="poster-category">
+            <%= item.category === 'movie' ? 'FILM' : 'SERIAL' %>
+          </span>
+
+          <span class="poster-rating">
+            &#9733; <%= item.rating ?? '-' %>
+          </span>
+
+          <div class="poster-icon">
+
+            <svg viewBox="0 0 64 64" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <% if (item.genre === 'Sci-Fi') { %>
+
+                <circle cx="32" cy="32" r="13"/>
+                <ellipse cx="32" cy="32" rx="29" ry="9"
+                         transform="rotate(-35 32 32)"/>
+                <circle cx="51" cy="12" r="2"/>
+
+              <% } else if (item.genre === 'Crime') { %>
+
+                <circle cx="27" cy="27" r="17"/>
+                <path d="M39 39 L55 55"/>
+                <path d="M21 27 H33 M27 21 V33"/>
+
+              <% } else if (item.genre === 'Action') { %>
+
+                <path d="M36 5 L12 36 H29 L25 59 L52 25 H35 Z"/>
+
+              <% } else if (item.genre === 'Thriller') { %>
+
+                <path d="M3 32 Q32 0 61 32 Q32 64 3 32 Z"/>
+                <circle cx="32" cy="32" r="10"/>
+                <circle cx="32" cy="32" r="3" fill="currentColor"/>
+
+              <% } else if (item.category === 'series') { %>
+
+                <rect x="5" y="13" width="54" height="39" rx="5"/>
+                <path d="M22 5 L32 13 L42 5 M22 59 H42"/>
+                <path d="M26 23 L42 32 L26 41 Z"/>
+
+              <% } else { %>
+
+                <rect x="5" y="5" width="54" height="54" rx="4"/>
+                <path d="M16 5 V59 M48 5 V59"/>
+                <path d="M5 18 H16 M5 32 H16 M5 46 H16"/>
+                <path d="M48 18 H59 M48 32 H59 M48 46 H59"/>
+                <path d="M25 22 L41 32 L25 42 Z"/>
+
+              <% } %>
+
+            </svg>
+
+          </div>
+
+          <div class="poster-title">
+            <%= item.title %>
+          </div>
+
+          <span class="poster-genre">
+            <%= item.genre %>
+          </span>
+
+        </div>
+
+        <div class="movie-content">
+          <h3><%= item.title %></h3>
+
+          <span class="status <%= item.status %>">
+            <%= ({
+              watched: 'Obejrzany',
+              watching: 'W trakcie',
+              planned: 'Do obejrzenia'
+            })[item.status] %>
+          </span>
+        </div>
+
+      </a>
+
+    <% } %>
+
+  </div>
+
+  <% if (titles.length === 0) { %>
+    <div class="empty-state">Twoja kolekcja jest jeszcze pusta.</div>
+  <% } %>
+
+</section>
+
+<%- include('../partials/footer') %>
+
+

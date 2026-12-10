@@ -1,0 +1,59 @@
+﻿<%- include('../partials/header', { pageTitle: item.title }) %>
+
+<a class="back-link" href="/titles">&larr; Wroc do kolekcji</a>
+
+<section class="detail">
+
+  <div class="detail-poster">
+  <% if (posterUrl) { %>
+    <img class="poster-image"
+         src="<%= posterUrl %>"
+         alt="<%= item.title %>"
+         referrerpolicy="no-referrer"
+         onerror="this.remove()">
+  <% } %>
+    <span class="eyebrow">WATCHLIST ORIGINAL COLLECTION</span>
+
+    <div class="poster-symbol">&#9654;</div>
+
+    <span class="poster-id">#<%= String(item.id).padStart(3, '0') %></span>
+    <span><%= item.category === 'movie' ? 'MOTION PICTURE' : 'TELEVISION SERIES' %></span>
+  </div>
+
+  <div class="detail-content">
+
+    <span class="eyebrow">TITLE INFORMATION</span>
+
+    <h1><%= item.title %><span>.</span></h1>
+
+    <div class="detail-rating">
+      &#9733; <%= item.rating ?? '-' %>
+      <small>/ 10</small>
+    </div>
+
+    <dl>
+      <dt>IDENTYFIKATOR</dt>
+      <dd>#<%= item.id %></dd>
+
+      <dt>KATEGORIA</dt>
+      <dd><%= item.category === 'movie' ? 'Film' : 'Serial' %></dd>
+
+      <dt>GATUNEK</dt>
+      <dd><%= item.genre %></dd>
+
+      <dt>STATUS</dt>
+      <dd>
+        <span class="status <%= item.status %>">
+          <%= ({watched: 'Obejrzany', watching: 'W trakcie', planned: 'Do obejrzenia'})[item.status] %>
+        </span>
+      </dd>
+    </dl>
+
+    <a class="button primary" href="/titles">Moja kolekcja</a>
+
+  </div>
+
+</section>
+
+<%- include('../partials/footer') %>
+
